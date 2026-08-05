@@ -2,6 +2,7 @@
   "name": "algorithm-data-flow-visualizer",
   "version": "1.0.0",
   "description": "Визуализатор алгоритмов сортировки и поиска пути",
+  "homepage": "https://abudkina.github.io/algorithm-data-flow-visualizer/",
   "private": true,
   "type": "module",
   "scripts": {

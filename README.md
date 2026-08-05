@@ -25,6 +25,12 @@
 
 ![GIF-схема анимации](docs/screenshots/demo-animation.svg)
 
+## Онлайн-демо
+
+https://abudkina.github.io/algorithm-data-flow-visualizer/
+
+Сайт собирается через GitHub Actions (`dist/`). Не открывайте сырой `index.html` из корня репозитория на Pages — там Vite-исходники.
+
 ## Быстрый старт
 
 ```bash
