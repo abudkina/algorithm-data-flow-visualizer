@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="!:@8=H>B ?>8A:0 ?CB8 59:AB@K">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#04110c"/>
+      <stop offset="100%" stop-color="#0b3d2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg2)"/>
+  <text x="48" y="64" fill="#95d5b2" font-family="Segoe UI, Arial" font-size="22" font-weight="700">>8A: ?CB8 (59:AB@0)</text>
+  <text x="48" y="98" fill="#a3c4b5" font-family="Segoe UI, Arial" font-size="16">!B5=K � ?>A5IQ==K5 :;5B:8 � =0945==K9 ?CBL</text>
+  <g transform="translate(180,130)">
+    <!-- A5B:0 10x8 C?@>IQ==> -->
+    <rect width="600" height="340" rx="12" fill="#071a14" stroke="#1b4332"/>
+    <g stroke="#1b4332">
+      <path d="M60 0v340M120 0v340M180 0v340M240 0v340M300 0v340M360 0v340M420 0v340M480 0v340M540 0v340"/>
+      <path d="M0 42.5h600M0 85h600M0 127.5h600M0 170h600M0 212.5h600M0 255h600M0 297.5h600"/>
+    </g>
+    <rect x="180" y="85" width="60" height="127.5" fill="#081c15"/>
+    <rect x="240" y="127.5" width="60" height="85" fill="#081c15"/>
+    <rect x="60" y="42.5" width="60" height="42.5" fill="#1d3557"/>
+    <rect x="120" y="42.5" width="60" height="42.5" fill="#1d3557"/>
+    <rect x="120" y="85" width="60" height="42.5" fill="#1d3557"/>
+    <rect x="120" y="127.5" width="60" height="42.5" fill="#ffe66d"/>
+    <rect x="120" y="170" width="60" height="42.5" fill="#ffe66d"/>
+    <rect x="180" y="212.5" width="60" height="42.5" fill="#ffe66d"/>
+    <rect x="240" y="212.5" width="60" height="42.5" fill="#ffe66d"/>
+    <rect x="300" y="212.5" width="60" height="42.5" fill="#ffe66d"/>
+    <circle cx="90" cy="64" r="12" fill="#52b788"/>
+    <circle cx="450" cy="234" r="12" fill="#e76f51"/>
+  </g>
+  <text x="48" y="500" fill="#ffe66d" font-family="Consolas, monospace" font-size="18">48=L � ?CBL =0945=</text>
+</svg>

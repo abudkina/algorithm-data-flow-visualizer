@@ -1,0 +1,440 @@
+:root {
+  --фон-0: #04110c;
+  --фон-1: #0b3d2e;
+  --фон-2: #081c15;
+  --акцент: #52b788;
+  --акцент-яркий: #95d5b2;
+  --акцент-тёплый: #ffe66d;
+  --опасность: #e76f51;
+  --текст: #e9f5ef;
+  --текст-приглушённый: #a3c4b5;
+  --линия: rgba(149, 213, 178, 0.22);
+  --тень: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --радиус: 18px;
+  --шрифт: 'Manrope', 'Segoe UI', sans-serif;
+  --моно: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--шрифт);
+  color: var(--текст);
+  background:
+    radial-gradient(ellipse 90% 60% at 10% -10%, rgba(82, 183, 136, 0.28), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(255, 230, 109, 0.12), transparent 45%),
+    linear-gradient(160deg, var(--фон-0), var(--фон-1) 45%, #06281d 100%);
+  background-attachment: fixed;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--акцент-тёплый);
+  color: #04110c;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+#приложение {
+  min-height: 100vh;
+}
+
+.оболочка {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+}
+
+.оболочка--встройка {
+  padding: 0.5rem;
+  width: 100%;
+}
+
+.шапка {
+  margin-bottom: 1.25rem;
+  animation: появление 0.7s ease both;
+}
+
+.шапка__бренд {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.шапка__бренд img {
+  border-radius: 10px;
+  box-shadow: var(--тень);
+}
+
+.шапка__метка {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--акцент-яркий);
+  font-weight: 700;
+}
+
+.шапка h1 {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.45rem, 4vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.шапка__описание {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  color: var(--текст-приглушённый);
+  line-height: 1.55;
+}
+
+.основное {
+  display: grid;
+  gap: 1rem;
+}
+
+.панель,
+.сцена {
+  background: linear-gradient(180deg, rgba(8, 28, 21, 0.92), rgba(4, 17, 12, 0.88));
+  border: 1px solid var(--линия);
+  border-radius: var(--радиус);
+  box-shadow: var(--тень);
+  backdrop-filter: blur(10px);
+}
+
+.панель {
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.блок h2 {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--акцент-яркий);
+}
+
+.поле {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.поле__метка {
+  font-size: 0.9rem;
+  color: var(--текст-приглушённый);
+}
+
+.поле input[type='text'],
+.поле select,
+.поле input[type='file'] {
+  width: 100%;
+  border: 1px solid var(--линия);
+  background: rgba(4, 17, 12, 0.75);
+  color: var(--текст);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+}
+
+.поле input[type='text']:focus,
+.поле select:focus,
+.поле input[type='range']:focus,
+.кнопка:focus-visible,
+.переключатель input:focus-visible {
+  outline: 2px solid var(--акцент-тёплый);
+  outline-offset: 2px;
+}
+
+.поле input[type='range'] {
+  width: 100%;
+  accent-color: var(--акцент);
+}
+
+.переключатель {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  color: var(--текст-приглушённый);
+}
+
+.подсказка {
+  margin: 0 0 0.75rem;
+  color: var(--текст-приглушённый);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.ряд-кнопок {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ряд-кнопок--основное .кнопка {
+  flex: 1 1 120px;
+}
+
+.кнопка {
+  appearance: none;
+  border: 1px solid var(--линия);
+  background: rgba(27, 67, 50, 0.7);
+  color: var(--текст);
+  border-radius: 12px;
+  padding: 0.7rem 0.95rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.кнопка:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--акцент);
+}
+
+.кнопка:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.кнопка:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.кнопка--основная {
+  background: linear-gradient(135deg, #40916c, #52b788);
+  color: #04110c;
+  border-color: transparent;
+}
+
+.кнопка--вторичная {
+  background: rgba(8, 28, 21, 0.9);
+}
+
+.кнопка--активна {
+  border-color: var(--акцент-тёплый);
+  box-shadow: inset 0 0 0 1px var(--акцент-тёплый);
+}
+
+.сцена {
+  padding: 1rem;
+  animation: появление 0.85s ease both;
+}
+
+.счётчики {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.счётчик {
+  background: rgba(4, 17, 12, 0.65);
+  border: 1px solid var(--линия);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  text-align: center;
+}
+
+.счётчик__метка {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--текст-приглушённый);
+  margin-bottom: 0.2rem;
+}
+
+.счётчик strong {
+  font-family: var(--моно);
+  font-size: 1.15rem;
+  color: var(--акцент-тёплый);
+}
+
+.статус {
+  margin: 0 0 0.75rem;
+  min-height: 1.4em;
+  color: var(--акцент-яркий);
+  font-weight: 600;
+}
+
+.холст-обёртка {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--линия);
+  background: #071a14;
+  min-height: 280px;
+}
+
+#холст {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.легенда {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 0.85rem;
+  color: var(--текст-приглушённый);
+  font-size: 0.85rem;
+}
+
+.лег {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  vertical-align: -0.1rem;
+}
+
+.лег--столб { background: #2d6a4f; }
+.лег--активный { background: #ffe66d; }
+.лег--опора { background: #f4a261; }
+.лег--готово { background: #95d5b2; }
+.лег--старт { background: #52b788; border-radius: 50%; }
+.лег--финиш { background: #e76f51; border-radius: 50%; }
+.лег--стена { background: #081c15; border: 1px solid #2d6a4f; }
+.лег--посещение { background: #1d3557; }
+.лег--путь { background: #ffe66d; }
+
+.уведомления {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  z-index: 50;
+  width: min(360px, calc(100vw - 2rem));
+}
+
+.уведомление {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #0b3d2e;
+  border: 1px solid var(--линия);
+  box-shadow: var(--тень);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  font-weight: 600;
+}
+
+.уведомление--видимо {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.уведомление--ошибка {
+  border-color: var(--опасность);
+  background: #3a1a14;
+}
+
+.уведомление--успех {
+  border-color: var(--акцент);
+}
+
+.критическая-ошибка {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+@keyframes появление {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .оболочка {
+    padding: 1.5rem 1.5rem 3rem;
+  }
+
+  .основное {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+
+  .панель {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .оболочка {
+    width: min(1320px, 100%);
+  }
+
+  .основное {
+    grid-template-columns: 340px 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .оболочка {
+    padding: 0.65rem;
+  }
+
+  .счётчики {
+    gap: 0.35rem;
+  }
+
+  .счётчик {
+    padding: 0.45rem;
+  }
+
+  .счётчик strong {
+    font-size: 0.95rem;
+  }
+
+  .кнопка {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

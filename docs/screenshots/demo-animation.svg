@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="!E5<0 0=8<0F88 0;3>@8B<0">
+  <rect width="960" height="360" fill="#04110c"/>
+  <text x="40" y="48" fill="#95d5b2" font-family="Segoe UI, Arial" font-size="20" font-weight="700">=8<0F8O ?>B>:0 40==KE</text>
+  <g font-family="Segoe UI, Arial" font-size="14" fill="#d8f3dc">
+    <rect x="40" y="90" width="200" height="90" rx="14" fill="#0b3d2e" stroke="#52b788"/>
+    <text x="60" y="125">1. 2>4 <0AA820</text>
+    <text x="60" y="150" fill="#a3c4b5">8;8 AB5=K =0 A5B:5</text>
+
+    <rect x="280" y="90" width="200" height="90" rx="14" fill="#0b3d2e" stroke="#52b788"/>
+    <text x="300" y="125">2. Web Worker</text>
+    <text x="300" y="150" fill="#a3c4b5">AG8B05B H038</text>
+
+    <rect x="520" y="90" width="200" height="90" rx="14" fill="#0b3d2e" stroke="#52b788"/>
+    <text x="540" y="125">3. Canvas + 72C:</text>
+    <text x="540" y="150" fill="#a3c4b5">B8: / A28AB / 48=L</text>
+
+    <rect x="760" y="90" width="160" height="90" rx="14" fill="#1b4332" stroke="#ffe66d"/>
+    <text x="780" y="140">>B>2></text>
+  </g>
+  <path d="M240 135h40M480 135h40M720 135h40" stroke="#ffe66d" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ffe66d"/>
+    </marker>
+  </defs>
+  <text x="40" y="260" fill="#a3c4b5" font-family="Segoe UI, Arial" font-size="15">!BC45=BK 284OB :064K9 H03. @5?>4020B5;8 2AB@0820NB 28465B 2 :C@A.</text>
+  <text x="40" y="300" fill="#ffe66d" font-family="Consolas, monospace" font-size="16">npm run dev � <3=>25==K9 AB0@B 157 backend</text>
+</svg>
