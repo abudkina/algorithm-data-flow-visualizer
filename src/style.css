@@ -107,19 +107,157 @@ body {
   line-height: 1.55;
 }
 
+.навигация {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.навигация__кнопка {
+  appearance: none;
+  border: 1px solid var(--линия);
+  background: rgba(8, 28, 21, 0.85);
+  color: var(--текст);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.навигация__кнопка--активна,
+.навигация__кнопка[aria-current='page'] {
+  background: linear-gradient(135deg, #40916c, #52b788);
+  color: #04110c;
+  border-color: transparent;
+}
+
 .основное {
   display: grid;
   gap: 1rem;
 }
 
+.основное--с-плейлистом {
+  grid-template-columns: 1fr;
+}
+
 .панель,
-.сцена {
+.сцена,
+.плейлист,
+.теория {
   background: linear-gradient(180deg, rgba(8, 28, 21, 0.92), rgba(4, 17, 12, 0.88));
   border: 1px solid var(--линия);
   border-radius: var(--радиус);
   box-shadow: var(--тень);
   backdrop-filter: blur(10px);
 }
+
+.плейлист {
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.плейлист h2,
+.теория h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--акцент-яркий);
+}
+
+.плейлист__список {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.плейлист__пункт {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--текст-приглушённый);
+}
+
+.плейлист__пункт--текущий {
+  border-color: var(--акцент-тёплый);
+  background: rgba(255, 230, 109, 0.08);
+  color: var(--текст);
+}
+
+.плейлист__номер {
+  color: var(--акцент-тёплый);
+  font-family: var(--моно);
+}
+
+.плейлист__порядок,
+.плейлист__статус {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--текст-приглушённый);
+  line-height: 1.4;
+}
+
+.плейлист__статус {
+  color: var(--акцент-яркий);
+  font-weight: 600;
+}
+
+.теория {
+  padding: 1.25rem;
+  animation: появление 0.7s ease both;
+}
+
+.теория__вводная {
+  color: var(--текст-приглушённый);
+  line-height: 1.55;
+}
+
+.теория__содержание {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.теория__карточка {
+  padding: 1rem;
+  border: 1px solid var(--линия);
+  border-radius: 14px;
+  background: rgba(4, 17, 12, 0.45);
+}
+
+.теория__карточка h3 {
+  margin: 0 0 0.5rem;
+  color: var(--акцент-тёплый);
+}
+
+.теория__карточка h4 {
+  margin: 0.85rem 0 0.4rem;
+  color: var(--акцент-яркий);
+  font-size: 0.95rem;
+}
+
+.теория__карточка p,
+.теория__карточка li {
+  color: var(--текст-приглушённый);
+  line-height: 1.55;
+}
+
+.теория__сложность {
+  color: var(--текст) !important;
+}
+
+.теория__карточка ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
 
 .панель {
   padding: 1rem;
@@ -384,11 +522,16 @@ body {
   }
 
   .основное {
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 280px 1fr;
     align-items: start;
   }
 
-  .панель {
+  .основное--с-плейлистом {
+    grid-template-columns: 260px 1fr 240px;
+  }
+
+  .панель,
+  .плейлист {
     position: sticky;
     top: 1rem;
     max-height: calc(100vh - 2rem);
@@ -398,12 +541,16 @@ body {
 
 @media (min-width: 1440px) {
   .оболочка {
-    width: min(1320px, 100%);
+    width: min(1440px, 100%);
   }
 
   .основное {
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 320px 1fr;
     gap: 1.25rem;
+  }
+
+  .основное--с-плейлистом {
+    grid-template-columns: 300px 1fr 280px;
   }
 }
 
