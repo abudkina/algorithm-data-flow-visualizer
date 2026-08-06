@@ -22,6 +22,7 @@ export interface СостояниеВизуализатораСетки {
   рассмотренные: Set<string>;
   путь: Set<string>;
   текущая: ЯчейкаСетки | null;
+  расстояния: Map<string, number>;
 }
 
 function ключ(я: ЯчейкаСетки): string {
@@ -53,6 +54,7 @@ export class ВизуализаторСетки {
       рассмотренные: new Set(),
       путь: new Set(),
       текущая: null,
+      расстояния: new Map(),
     };
     this.привязатьСобытия();
   }
@@ -76,6 +78,7 @@ export class ВизуализаторСетки {
       рассмотренные: new Set(),
       путь: new Set(),
       текущая: null,
+      расстояния: new Map(),
     };
     this.отрисовка();
   }
@@ -85,6 +88,7 @@ export class ВизуализаторСетки {
     this.состояние.рассмотренные.clear();
     this.состояние.путь.clear();
     this.состояние.текущая = null;
+    this.состояние.расстояния.clear();
     this.отрисовка();
   }
 
@@ -100,14 +104,24 @@ export class ВизуализаторСетки {
     return { ...this.состояние.финиш };
   }
 
-  отметитьПосещение(ячейка: ЯчейкаСетки): void {
+  отметитьПосещение(ячейка: ЯчейкаСетки, расстояние?: number): void {
     this.состояние.текущая = ячейка;
     this.состояние.посещённые.add(ключ(ячейка));
+    if (расстояние !== undefined && Number.isFinite(расстояние)) {
+      this.состояние.расстояния.set(ключ(ячейка), расстояние);
+    }
     this.отрисовка();
   }
 
-  отметитьРассмотрение(ячейка: ЯчейкаСетки): void {
+  отметитьРассмотрение(ячейка: ЯчейкаСетки, расстояние?: number): void {
     this.состояние.рассмотренные.add(ключ(ячейка));
+    if (
+      расстояние !== undefined &&
+      Number.isFinite(расстояние) &&
+      !this.состояние.расстояния.has(ключ(ячейка))
+    ) {
+      this.состояние.расстояния.set(ключ(ячейка), расстояние);
+    }
     this.отрисовка();
   }
 
@@ -169,11 +183,25 @@ export class ВизуализаторСетки {
           ctx.strokeStyle = ЦВЕТА.стенаОбводка;
           ctx.strokeRect(x + 1, y + 1, ячейкаШ - 2, ячейкаВ - 2);
         }
+
+        const дистанция = this.состояние.расстояния.get(к);
+        if (
+          дистанция !== undefined &&
+          !this.состояние.стены[r]![c] &&
+          ячейкаШ >= 16 &&
+          ячейкаВ >= 16
+        ) {
+          ctx.fillStyle = this.состояние.путь.has(к) ? '#04110c' : '#e9f5ef';
+          ctx.font = `600 ${Math.min(12, ячейкаШ * 0.42)}px JetBrains Mono, monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(дистанция), x + ячейкаШ / 2, y + ячейкаВ / 2);
+        }
       }
     }
 
-    this.нарисоватьМаркер(this.состояние.старт, ЦВЕТА.старт, ячейкаШ, ячейкаВ);
-    this.нарисоватьМаркер(this.состояние.финиш, ЦВЕТА.финиш, ячейкаШ, ячейкаВ);
+    this.нарисоватьМаркер(this.состояние.старт, ЦВЕТА.старт, ячейкаШ, ячейкаВ, 'С');
+    this.нарисоватьМаркер(this.состояние.финиш, ЦВЕТА.финиш, ячейкаШ, ячейкаВ, 'Ф');
 
     ctx.strokeStyle = ЦВЕТА.сетка;
     ctx.lineWidth = 1;
@@ -187,6 +215,13 @@ export class ВизуализаторСетки {
       ctx.lineTo(ш, i * ячейкаВ);
       ctx.stroke();
     }
+
+    // Подпись режима
+    ctx.fillStyle = '#95d5b2';
+    ctx.font = '700 13px Manrope, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Поиск пути (Дейкстра) · цифры = расстояние от старта', 8, 16);
   }
 
   private нарисоватьМаркер(
@@ -194,15 +229,23 @@ export class ВизуализаторСетки {
     цвет: string,
     ячейкаШ: number,
     ячейкаВ: number,
+    метка: string,
   ): void {
     const ctx = this.контекст;
     const cx = ячейка.столбец * ячейкаШ + ячейкаШ / 2;
     const cy = ячейка.строка * ячейкаВ + ячейкаВ / 2;
-    const радиус = Math.min(ячейкаШ, ячейкаВ) * 0.32;
+    const радиус = Math.min(ячейкаШ, ячейкаВ) * 0.28;
     ctx.beginPath();
     ctx.fillStyle = цвет;
     ctx.arc(cx, cy, радиус, 0, Math.PI * 2);
     ctx.fill();
+    if (ячейкаШ >= 18) {
+      ctx.fillStyle = '#04110c';
+      ctx.font = `700 ${Math.min(11, радиус)}px Manrope, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(метка, cx, cy);
+    }
   }
 
   private привязатьСобытия(): void {

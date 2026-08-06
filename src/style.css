@@ -79,9 +79,12 @@ body {
   align-items: center;
 }
 
-.шапка__бренд img {
+.шапка__бренд img,
+.логотип svg {
   border-radius: 10px;
   box-shadow: var(--тень);
+  display: block;
+  flex-shrink: 0;
 }
 
 .шапка__метка {

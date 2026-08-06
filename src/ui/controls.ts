@@ -79,7 +79,17 @@ export function создатьИнтерфейс(
     <div class="оболочка ${встройка ? 'оболочка--встройка' : ''}">
       <header class="шапка" ${встройка ? 'hidden' : ''}>
         <div class="шапка__бренд">
-          <img src="./favicon.svg" width="40" height="40" alt="Логотип визуализатора алгоритмов" />
+          <span class="логотип">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="Логотип визуализатора алгоритмов">
+              <rect width="64" height="64" rx="12" fill="#0b3d2e"/>
+              <rect x="10" y="36" width="8" height="18" fill="#7dcea0"/>
+              <rect x="22" y="24" width="8" height="30" fill="#52b788"/>
+              <rect x="34" y="16" width="8" height="38" fill="#40916c"/>
+              <rect x="46" y="28" width="8" height="26" fill="#95d5b2"/>
+              <path d="M12 14h40" stroke="#d8f3dc" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="48" cy="14" r="4" fill="#ffe66d"/>
+            </svg>
+          </span>
           <div>
             <p class="шапка__метка">Алгоритмы и потоки данных</p>
             <h1>Визуализатор алгоритмов</h1>
@@ -251,8 +261,8 @@ export function создатьИнтерфейс(
             <div class="легенда" id="легенда-сортировка">
               <span><i class="лег лег--столб"></i> Элемент</span>
               <span><i class="лег лег--активный"></i> Сравнение</span>
-              <span><i class="лег лег--опора"></i> Опора</span>
-              <span><i class="лег лег--готово"></i> Готово</span>
+              <span><i class="лег лег--опора"></i> Опора (быстрая)</span>
+              <span><i class="лег лег--готово"></i> Уже на месте</span>
             </div>
             <div class="легенда" id="легенда-сетка" hidden>
               <span><i class="лег лег--старт"></i> Старт</span>
@@ -260,6 +270,7 @@ export function создатьИнтерфейс(
               <span><i class="лег лег--стена"></i> Стена</span>
               <span><i class="лег лег--посещение"></i> Посещено</span>
               <span><i class="лег лег--путь"></i> Путь</span>
+              <span>Цифры — расстояние от старта</span>
             </div>
           </section>
 
